@@ -3,19 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>장기 기억 기반 AI 카운슬러 · 잔망에디션</title>
+  <title>장기 기억 기반 AI 카운슬러</title>
   <style>
     :root {
-      --bg: #fff5f8;
-      --card: #ffffff;
-      --card-soft: #fff0f5;
-      --ink: #2b2229;
-      --muted: #786672;
-      --pink: #ff6b9d;
-      --pink-dark: #e84d82;
-      --line: #f3dce5;
-      --shadow: 0 10px 28px rgba(232, 77, 130, 0.08);
-      --radius: 20px;
+      --bg-pink: #fff4f8;
+      --card-bg: #ffffff;
+      --pink-primary: #ff6fa5;
+      --pink-dark: #e04f86;
+      --pink-soft: #ffe3ee;
+      --text-main: #2d2329;
+      --text-sub: #6f5d66;
+      --border-soft: #f5d6e3;
     }
 
     * {
@@ -24,546 +22,488 @@
 
     body {
       margin: 0;
-      padding: 22px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background:
-        radial-gradient(circle at top left, #ffe2ee 0%, transparent 38%),
-        radial-gradient(circle at top right, #ece8ff 0%, transparent 36%),
-        var(--bg);
-      color: var(--ink);
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
+      background: linear-gradient(180deg, #fff6f9 0%, #ffeef5 100%);
+      color: var(--text-main);
     }
 
     .container {
-      max-width: 1320px;
+      max-width: 1180px;
       margin: 0 auto;
     }
 
-    .hero-header {
+    .header-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 20px 24px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 16px;
-      background: linear-gradient(135deg, #ffffff 0%, #fff0f6 60%, #f8f2ff 100%);
-      border: 1.5px solid var(--line);
-      border-radius: 24px;
-      padding: 16px 22px;
-      box-shadow: var(--shadow);
+      flex-wrap: wrap;
+      box-shadow: 0 8px 24px rgba(255, 111, 165, 0.08);
       margin-bottom: 18px;
-      flex-wrap: wrap;
     }
 
-    .hero-left {
+    .header-left {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .mascot-box {
-      width: 74px;
-      height: 74px;
-      border-radius: 22px;
-      background: #ffe3ee;
-      border: 2px solid #ffb8d2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-      box-shadow: 0 6px 16px rgba(255, 107, 157, 0.18);
-    }
-
-    .mascot-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .hero-title {
-      margin: 0 0 4px 0;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .hero-badge {
+    .brand-badge {
+      display: inline-block;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
       font-size: 12px;
       font-weight: 700;
-      color: var(--pink-dark);
-      background: #ffe1ec;
       padding: 3px 10px;
       border-radius: 999px;
+      margin-left: 8px;
+      vertical-align: middle;
     }
 
-    .hero-sub {
+    .title {
       margin: 0;
-      font-size: 13px;
-      color: var(--muted);
+      font-size: 22px;
+      font-weight: 800;
     }
 
-    .hero-pills {
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .status-pills {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .status-pill {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      color: var(--ink);
-      font-size: 12px;
+    .pill {
+      background: var(--bg-pink);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      font-size: 13px;
       font-weight: 600;
       padding: 7px 12px;
       border-radius: 999px;
     }
 
-    .grid-main {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    @media (max-width: 980px) {
-      .grid-main {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .stack {
+    .control-bar {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 14px 18px;
       display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .section-title {
-      margin: 0 0 12px 0;
-      font-size: 16px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .row {
-      display: flex;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(255, 111, 165, 0.06);
     }
 
-    .row:last-child {
-      margin-bottom: 0;
-    }
-
-    input, select {
-      border: 1.5px solid #ead2dc;
-      border-radius: 12px;
-      padding: 9px 12px;
+    .control-bar label {
       font-size: 13px;
-      color: var(--ink);
-      background: #fffdfd;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      font-weight: 700;
+      color: var(--text-sub);
     }
 
-    input:focus, select:focus {
-      border-color: var(--pink);
-      box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.15);
+    input,
+    select,
+    button,
+    textarea {
+      font-family: inherit;
     }
 
-    input[type="text"] {
-      flex: 1;
-      min-width: 120px;
+    input[type="text"],
+    select {
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid #ecc6d6;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text-main);
     }
 
     button {
+      height: 38px;
+      padding: 0 14px;
       border: none;
-      border-radius: 12px;
-      padding: 9px 14px;
+      border-radius: 10px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      background: var(--pink);
-      color: #ffffff;
-      transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
-      white-space: nowrap;
+      background: var(--pink-primary);
+      color: #fff;
+      transition: background 0.15s ease, transform 0.05s ease;
     }
 
     button:hover {
       background: var(--pink-dark);
-      transform: translateY(-1px);
     }
 
     button:active {
-      transform: translateY(0);
+      transform: scale(0.99);
     }
 
     button.secondary {
-      background: #fff0f6;
+      background: var(--pink-soft);
       color: var(--pink-dark);
-      border: 1px solid #ffc7dc;
     }
 
     button.secondary:hover {
-      background: #ffe1ec;
+      background: #ffd1e3;
     }
 
-    button.danger {
-      background: #ffecec;
-      color: #c93b4b;
-      border: 1px solid #ffc9cf;
-      padding: 6px 10px;
-      font-size: 12px;
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      align-items: start;
     }
 
-    button.danger:hover {
-      background: #ffd9dd;
+    @media (max-width: 960px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    button.small-btn {
-      padding: 6px 10px;
-      font-size: 12px;
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(255, 111, 165, 0.08);
+      margin-bottom: 18px;
     }
 
-    .session-bar {
-      background: var(--card-soft);
-      border: 1px dashed #f5bfd3;
-      border-radius: 14px;
-      padding: 10px 12px;
-      font-size: 12px;
-      color: var(--muted);
+    .session-banner {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .tts-label {
-      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink);
-      cursor: pointer;
+      gap: 10px;
+      background: var(--bg-pink);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
     }
 
-    .chat-box {
-      height: 360px;
+    .chat-log {
+      min-height: 290px;
+      max-height: 440px;
       overflow-y: auto;
-      padding: 14px;
+      padding: 12px;
+      border: 1px solid #f7e1ea;
       border-radius: 16px;
-      background: #fff9fb;
-      border: 1.5px solid #f4dde6;
+      background: #fffbfd;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
     .msg-row {
       display: flex;
-      align-items: flex-end;
-      gap: 8px;
+      align-items: flex-start;
+      gap: 10px;
     }
 
     .msg-row.user {
       justify-content: flex-end;
     }
 
-    .msg-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      background: #ffe2ed;
-      border: 1.5px solid #ffb8d2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .msg-avatar img {
-      width: 100%;
-      height: 100%;
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
       object-fit: cover;
+      border: 1px solid var(--border-soft);
+      flex-shrink: 0;
     }
 
     .bubble {
-      max-width: 82%;
-      padding: 11px 14px;
+      max-width: 78%;
+      padding: 11px 15px;
       border-radius: 16px;
-      font-size: 13.5px;
+      font-size: 14px;
       line-height: 1.55;
       white-space: pre-wrap;
       word-break: break-word;
     }
 
-    .bubble.assistant {
-      background: #ffffff;
-      border: 1.5px solid #f0d7e1;
-      border-bottom-left-radius: 4px;
-      color: var(--ink);
+    .msg-row.assistant .bubble {
+      background: var(--pink-soft);
+      color: var(--text-main);
+      border-top-left-radius: 4px;
     }
 
-    .bubble.user {
-      background: linear-gradient(135deg, #ff6b9d 0%, #ff85ae 100%);
-      color: #ffffff;
-      border-bottom-right-radius: 4px;
-      box-shadow: 0 4px 12px rgba(255, 107, 157, 0.22);
+    .msg-row.user .bubble {
+      background: var(--pink-primary);
+      color: #fff;
+      border-top-right-radius: 4px;
     }
 
-    .meta-tag {
-      display: block;
-      margin-top: 6px;
-      font-size: 11px;
-      opacity: 0.78;
-    }
-
-    .chat-input-wrap {
+    /* 넓고 넉넉한 질문 입력창 */
+    .chat-composer {
       display: flex;
-      gap: 8px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chat-textarea {
+      width: 100%;
+      min-height: 92px;
+      max-height: 240px;
+      padding: 14px 16px;
+      border: 1.5px solid #e6b8cc;
+      border-radius: 14px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-main);
+      background: #ffffff;
+      resize: vertical;
+      overflow-y: auto;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .chat-textarea:focus {
+      outline: none;
+      border-color: var(--pink-primary);
+      box-shadow: 0 0 0 3px rgba(255, 111, 165, 0.16);
+    }
+
+    .composer-footer {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .summary-grid {
+    .composer-hint {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .composer-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .send-btn {
+      height: 42px;
+      padding: 0 22px;
+      font-size: 14px;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .emotion-summary {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-bottom: 14px;
     }
 
-    .mini-stat {
-      background: var(--card-soft);
-      border: 1px solid #f5d5e1;
-      border-radius: 14px;
+    .summary-box {
+      background: var(--bg-pink);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
       padding: 10px 12px;
+      font-size: 13px;
     }
 
-    .mini-stat-title {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .mini-stat-val {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .chart-card {
-      background: #fffafc;
-      border: 1px solid #f3dce5;
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-    }
-
-    .chart-card:last-child {
-      margin-bottom: 0;
+    .chart-block {
+      margin-bottom: 14px;
     }
 
     .chart-label {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       margin-bottom: 6px;
-      color: var(--ink);
+      color: var(--text-sub);
     }
 
-    svg.trend-svg {
+    svg.sparkline {
       width: 100%;
-      height: 64px;
-      display: block;
-      background: #ffffff;
-      border-radius: 10px;
-      border: 1px solid #f7e6ed;
+      height: 76px;
+      background: #fffafd;
+      border: 1px solid #f7e1ea;
+      border-radius: 12px;
     }
 
-    .memory-list {
+    .memory-search-row {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 320px;
-      overflow-y: auto;
-      margin-top: 10px;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .memory-search-row input {
+      flex: 1;
     }
 
     .memory-item {
-      background: #fff9fb;
-      border: 1px solid #f2d9e3;
-      border-radius: 14px;
-      padding: 11px 13px;
+      border: 1px solid #f5d6e3;
+      background: #fffafd;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
     }
 
-    .memory-top {
+    .memory-actions {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-
-    .memory-topic {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--pink-dark);
-      background: #ffe3ee;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .memory-date {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .memory-text {
-      margin: 0 0 8px 0;
-      font-size: 12.5px;
-      line-height: 1.45;
-      color: var(--ink);
-    }
-
-    .reminder-list {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
       gap: 6px;
-      font-size: 12.5px;
+      margin-top: 8px;
     }
 
-    .reminder-chip {
-      background: #fff5f8;
-      border: 1px solid #f4d7e2;
+    .memory-actions button {
+      height: 28px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+
+    .reminder-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .reminder-form input {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .reminder-item {
+      font-size: 13px;
+      padding: 8px 10px;
       border-radius: 10px;
-      padding: 7px 10px;
+      background: var(--bg-pink);
+      margin-bottom: 6px;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="hero-header">
-      <div class="hero-left">
-        <div class="mascot-box" aria-label="잔망루피 헤더 이미지">
-          <img src="/assets/loopy-header.png" alt="잔망루피 마스코트" />
-        </div>
+    <div class="header-card">
+      <div class="header-left">
+        <img src="/assets/1copy-header.png" alt="카운슬러 헤더" class="avatar" style="width: 48px; height: 48px;" onerror="this.style.display='none'" />
         <div>
-          <h1 class="hero-title">
+          <h1 class="title">
             장기 기억 기반 AI 카운슬러
-            <span class="hero-badge">잔망루피 핑크 에디션</span>
+            <span class="brand-badge">실시간 대화 · 감정 대시보드</span>
           </h1>
-          <p class="hero-sub">지난 대화를 기억하고, 감정에 맞춰 따뜻하게 답하는 잔망 AI 카운슬러예요.</p>
+          <p class="subtitle">지난 대화를 기억하고, 감정과 대화 흐름에 맞춰 따뜻하게 답하는 AI 카운슬러예요.</p>
         </div>
       </div>
-      <div class="hero-pills">
-        <span class="status-pill" id="headerUserPill">사용자: user_001</span>
-        <span class="status-pill" id="headerPersonaPill">말투: standard</span>
+      <div class="status-pills">
+        <div class="pill" id="currentUserPill">사용자: user_001</div>
+        <div class="pill" id="currentPersonaPill">말투: friendly_companion</div>
       </div>
-    </header>
+    </div>
 
-    <div class="grid-main">
-      <div class="stack">
-        <section class="card">
-          <div class="row">
-            <label for="userSelect" style="font-size:13px;font-weight:700;">사용자:</label>
-            <select id="userSelect"></select>
-            <input id="newUserId" type="text" placeholder="새 사용자 ID" style="max-width:130px;" />
-            <input id="newUserName" type="text" placeholder="이름" style="max-width:120px;" />
-            <button id="switchUserBtn" class="secondary">사용자 추가/전환</button>
+    <div class="control-bar">
+      <label for="userSelect">사용자:</label>
+      <select id="userSelect"></select>
+
+      <input type="text" id="newUserIdInput" placeholder="새 사용자 ID" style="width: 130px;" />
+      <input type="text" id="newUserNameInput" placeholder="이름" style="width: 120px;" />
+      <button type="button" class="secondary" onclick="addOrSwitchUser()">사용자 추가/전환</button>
+
+      <input type="text" id="sessionInput" value="sess_002" style="width: 120px;" />
+      <button type="button" onclick="startSession()">새 세션 시작</button>
+      <button type="button" class="secondary" onclick="endSession()">세션 종료 &amp; 요약 저장</button>
+
+      <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; margin-left: 4px;">
+        <input type="checkbox" id="ttsToggle" />
+        <span>음성 읽기(TTS)</span>
+      </label>
+    </div>
+
+    <div class="main-grid">
+      <div>
+        <div class="card">
+          <div class="session-banner">
+            <span id="sessionStatusText">상태: [user_001] 세션(sess_002) 준비 중</span>
+            <span id="memoryLoadedText">불러온 장기 기억: 0개</span>
           </div>
 
-          <div class="row">
-            <input id="sessionInput" type="text" value="sess_001" style="max-width:150px;" />
-            <button id="startSessionBtn">새 세션 시작</button>
-            <button id="endSessionBtn" class="secondary">세션 종료 &amp; 요약 저장</button>
-            <label class="tts-label">
-              <input id="ttsCheckbox" type="checkbox" />
-              음성 읽기(TTS)
-            </label>
+          <div class="chat-log" id="chatLog"></div>
+
+          <div class="chat-composer">
+            <textarea
+              id="chatInput"
+              class="chat-textarea"
+              rows="4"
+              placeholder="오늘 마음속에 걸리는 이야기나 질문을 편하게 길게 적어보세요...&#10;(Enter: 전송 / Shift + Enter: 줄바꿈)"
+            ></textarea>
+            <div class="composer-footer">
+              <span class="composer-hint">입력창이 길어지면 자동으로 늘어나며, 우측 하단 모서리를 드래그해 크기를 조절할 수도 있어요.</span>
+              <div class="composer-actions">
+                <button type="button" class="secondary" onclick="startVoiceInput()">음성 입력(STT)</button>
+                <button type="button" class="send-btn" id="sendBtn" onclick="sendMessage()">전송</button>
+              </div>
+            </div>
           </div>
+        </div>
 
-          <div class="session-bar">
-            <span id="sessionStatus">상태: 대기 중</span>
-            <span id="memoryCountBadge">불러온 장기 기억: 0개</span>
-          </div>
-
-          <div id="chatBox" class="chat-box"></div>
-
-          <div class="chat-input-wrap">
-            <input id="chatInput" type="text" placeholder="오늘 마음이나 고민을 편하게 적어보세요..." />
-            <button id="sttBtn" class="secondary">음성 입력(STT)</button>
-            <button id="sendBtn">전송</button>
-          </div>
-        </section>
-
-        <section class="card">
+        <div class="card">
           <h2 class="section-title">응답 스케줄링(알림 등록)</h2>
-          <div class="row">
-            <input id="reminderTime" type="text" placeholder="예: 2026-12-14 09:00" style="max-width:185px;" />
-            <input id="reminderMsg" type="text" placeholder="알림 내용 (예: 오늘 할 일 5분만 시작하기)" />
-            <button id="saveReminderBtn">알림 저장</button>
+          <div class="reminder-form">
+            <input type="text" id="reminderTimeInput" placeholder="예: 2026-12-14 09:00" />
+            <input type="text" id="reminderMsgInput" placeholder="알림 내용 (예: 오늘 할 일 5분만 시작하기)" />
+            <button type="button" onclick="createReminder()">알림 저장</button>
           </div>
-          <div id="reminderList" class="reminder-list"></div>
-        </section>
+          <div id="reminderList"></div>
+        </div>
       </div>
 
-      <div class="stack">
-        <section class="card">
+      <div>
+        <div class="card">
           <h2 class="section-title">감정 변화 대시보드 (그래프 3종 + 요약 카드)</h2>
-          <div class="summary-grid">
-            <div class="mini-stat">
-              <div class="mini-stat-title" id="avgTitle">평균 감정</div>
-              <div class="mini-stat-val" id="avgValues">슬픔 0.00 · 불안 0.00 · 분노 0.00</div>
-            </div>
-            <div class="mini-stat">
-              <div class="mini-stat-title">최고 감정</div>
-              <div class="mini-stat-val" id="maxValues">슬픔 0.00 · 불안 0.00 · 분노 0.00</div>
-            </div>
+          <div class="emotion-summary">
+            <div class="summary-box" id="avgEmotionBox">평균 감정 (0턴)<br />슬픔 0.00 · 불안 0.00 · 분노 0.00</div>
+            <div class="summary-box" id="peakEmotionBox">최고 감정<br />슬픔 0.00 · 불안 0.00 · 분노 0.00</div>
           </div>
 
-          <div class="chart-card">
+          <div class="chart-block">
             <div class="chart-label">1) 슬픔(sadness) 턴별 추이</div>
-            <svg id="sadnessChart" class="trend-svg" viewBox="0 0 360 64"></svg>
+            <svg class="sparkline" id="sadnessChart" viewBox="0 0 360 76"></svg>
           </div>
-          <div class="chart-card">
-            <div class="chart-label">2) 불안(anxiety) 턴별 추이</div>
-            <svg id="anxietyChart" class="trend-svg" viewBox="0 0 360 64"></svg>
-          </div>
-          <div class="chart-card">
-            <div class="chart-label">3) 분노(anger) 턴별 추이</div>
-            <svg id="angerChart" class="trend-svg" viewBox="0 0 360 64"></svg>
-          </div>
-        </section>
 
-        <section class="card">
-          <h2 class="section-title">장기 기억 검색 및 편집/삭제</h2>
-          <div class="row">
-            <input id="memorySearchInput" type="text" placeholder="기억 키워드 검색..." />
-            <button id="refreshMemoryBtn" class="secondary small-btn">새로고침</button>
+          <div class="chart-block">
+            <div class="chart-label">2) 불안(anxiety) 턴별 추이</div>
+            <svg class="sparkline" id="anxietyChart" viewBox="0 0 360 76"></svg>
           </div>
-          <div id="memoryList" class="memory-list"></div>
-        </section>
+
+          <div class="chart-block">
+            <div class="chart-label">3) 분노(anger) 턴별 추이</div>
+            <svg class="sparkline" id="angerChart" viewBox="0 0 360 76"></svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">장기 기억 검색 및 편집/삭제</h2>
+          <div class="memory-search-row">
+            <input type="text" id="memorySearchInput" placeholder="기억 키워드 검색..." onkeydown="if(event.key==='Enter') loadDashboard()" />
+            <button type="button" class="secondary" onclick="loadDashboard()">새로고침</button>
+          </div>
+          <div id="memoryList"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -571,47 +511,56 @@
   <script>
     const API_BASE = "";
     let currentUserId = "user_001";
-    let currentSessionId = "sess_001";
+    let currentSessionId = "sess_002";
+    let isSending = false;
 
-    const CHAT_AVATAR_HTML = `<img src="/assets/loopy-chat.png" alt="잔망루피 아바타" />`;
+    const chatLogEl = document.getElementById("chatLog");
+    const chatInputEl = document.getElementById("chatInput");
+    const sendBtnEl = document.getElementById("sendBtn");
 
-    function updateHeaderPills(persona = "standard") {
-      document.getElementById("headerUserPill").textContent = `사용자: ${currentUserId}`;
-      document.getElementById("headerPersonaPill").textContent = `말투: ${persona}`;
+    function autoResizeChatInput() {
+      if (!chatInputEl) return;
+      chatInputEl.style.height = "auto";
+      const nextHeight = Math.min(Math.max(chatInputEl.scrollHeight, 92), 240);
+      chatInputEl.style.height = `${nextHeight}px`;
     }
 
-    function appendMessage(role, text, metaText = "") {
-      const chatBox = document.getElementById("chatBox");
+    chatInputEl.addEventListener("input", autoResizeChatInput);
+    chatInputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        if (!isSending) {
+          sendMessage();
+        }
+      }
+    });
+
+    function appendMessage(role, text) {
       const row = document.createElement("div");
       row.className = `msg-row ${role}`;
 
       if (role === "assistant") {
-        const avatar = document.createElement("div");
-        avatar.className = "msg-avatar";
-        avatar.innerHTML = CHAT_AVATAR_HTML;
-        row.appendChild(avatar);
+        const img = document.createElement("img");
+        img.src = "/assets/1copy-chat.png";
+        img.alt = "AI 카운슬러";
+        img.className = "avatar";
+        img.onerror = () => { img.style.display = "none"; };
+        row.appendChild(img);
       }
 
       const bubble = document.createElement("div");
-      bubble.className = `bubble ${role}`;
+      bubble.className = "bubble";
       bubble.textContent = text;
-
-      if (metaText) {
-        const meta = document.createElement("span");
-        meta.className = "meta-tag";
-        meta.textContent = metaText;
-        bubble.appendChild(meta);
-      }
-
       row.appendChild(bubble);
-      chatBox.appendChild(row);
-      chatBox.scrollTop = chatBox.scrollHeight;
+
+      chatLogEl.appendChild(row);
+      chatLogEl.scrollTop = chatLogEl.scrollHeight;
       return bubble;
     }
 
     function speakText(text) {
-      if (!document.getElementById("ttsCheckbox").checked) return;
-      if (!("speechSynthesis" in window)) return;
+      const ttsEnabled = document.getElementById("ttsToggle").checked;
+      if (!ttsEnabled || !("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "ko-KR";
@@ -630,136 +579,35 @@
         if (u.user_id === currentUserId) opt.selected = true;
         select.appendChild(opt);
       });
-      updateHeaderPills();
+      select.onchange = () => {
+        currentUserId = select.value;
+        document.getElementById("currentUserPill").textContent = `사용자: ${currentUserId}`;
+        startSession();
+      };
     }
 
-    function renderLineChart(svgId, values, strokeColor) {
-      const svg = document.getElementById(svgId);
-      const w = 360;
-      const h = 64;
-      const padX = 18;
-      const padY = 12;
-
-      if (!values || values.length === 0) {
-        svg.innerHTML = `<text x="180" y="36" text-anchor="middle" fill="#9b8a94" font-size="11">아직 감정 데이터가 없어요</text>`;
-        return;
-      }
-
-      const n = values.length;
-      const stepX = n === 1 ? 0 : (w - padX * 2) / (n - 1);
-      const pts = values.map((v, idx) => {
-        const clamped = Math.max(0, Math.min(1, Number(v) || 0));
-        const x = n === 1 ? w / 2 : padX + idx * stepX;
-        const y = h - padY - clamped * (h - padY * 2);
-        return { x, y };
+    async function addOrSwitchUser() {
+      const uid = document.getElementById("newUserIdInput").value.trim();
+      const name = document.getElementById("newUserNameInput").value.trim();
+      if (!uid) return;
+      await fetch(`${API_BASE}/api/users`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: uid, display_name: name || uid }),
       });
-
-      const polyline = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
-      const circles = pts
-        .map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="${strokeColor}" />`)
-        .join("");
-
-      svg.innerHTML = `
-        <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="#f3e5ec" stroke-width="1" />
-        <polyline fill="none" stroke="${strokeColor}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${polyline}" />
-        ${circles}
-      `;
-    }
-
-    async function loadDashboard() {
-      const q = encodeURIComponent(document.getElementById("memorySearchInput").value.trim());
-      const res = await fetch(`${API_BASE}/api/dashboard?user_id=${encodeURIComponent(currentUserId)}&q=${q}`);
-      const data = await res.json();
-      const turns = data.turn_emotions || [];
-
-      const sadArr = turns.map((t) => Number(t.sadness || 0));
-      const anxArr = turns.map((t) => Number(t.anxiety || 0));
-      const angArr = turns.map((t) => Number(t.anger || 0));
-
-      const avg = (arr) => (arr.length ? (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(2) : "0.00");
-      const max = (arr) => (arr.length ? Math.max(...arr).toFixed(2) : "0.00");
-
-      document.getElementById("avgTitle").textContent = `평균 감정 (${turns.length}턴)`;
-      document.getElementById("avgValues").textContent = `슬픔 ${avg(sadArr)} · 불안 ${avg(anxArr)} · 분노 ${avg(angArr)}`;
-      document.getElementById("maxValues").textContent = `슬픔 ${max(sadArr)} · 불안 ${max(anxArr)} · 분노 ${max(angArr)}`;
-
-      renderLineChart("sadnessChart", sadArr, "#4a77d4");
-      renderLineChart("anxietyChart", anxArr, "#d97706");
-      renderLineChart("angerChart", angArr, "#dc2626");
-
-      const memList = document.getElementById("memoryList");
-      memList.innerHTML = "";
-      (data.memories || []).forEach((m) => {
-        const item = document.createElement("div");
-        item.className = "memory-item";
-
-        const top = document.createElement("div");
-        top.className = "memory-top";
-        top.innerHTML = `
-          <span class="memory-topic">${(m.key_topics || []).join(", ")}</span>
-          <span class="memory-date">#${m.id} · ${(m.created_at || "").slice(0, 16)}</span>
-        `;
-
-        const p = document.createElement("p");
-        p.className = "memory-text";
-        p.textContent = m.summary;
-
-        const btnRow = document.createElement("div");
-        btnRow.className = "row";
-
-        const editBtn = document.createElement("button");
-        editBtn.className = "secondary small-btn";
-        editBtn.textContent = "수정";
-        editBtn.onclick = async () => {
-          const nextSummary = prompt("수정할 기억 요약을 입력하세요.", m.summary);
-          if (nextSummary === null || !nextSummary.trim()) return;
-          await fetch(`${API_BASE}/api/memories/${m.id}`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ summary: nextSummary.trim(), key_topics: m.key_topics || ["수정된 주제"] }),
-          });
-          await loadDashboard();
-        };
-
-        const delBtn = document.createElement("button");
-        delBtn.className = "danger";
-        delBtn.textContent = "삭제";
-        delBtn.onclick = async () => {
-          await fetch(`${API_BASE}/api/memories/${m.id}`, { method: "DELETE" });
-          await loadDashboard();
-        };
-
-        btnRow.appendChild(editBtn);
-        btnRow.appendChild(delBtn);
-        item.appendChild(top);
-        item.appendChild(p);
-        item.appendChild(btnRow);
-        memList.appendChild(item);
-      });
-    }
-
-    async function loadReminders() {
-      const res = await fetch(`${API_BASE}/api/reminders?user_id=${encodeURIComponent(currentUserId)}`);
-      const data = await res.json();
-      const box = document.getElementById("reminderList");
-      box.innerHTML = "";
-      const list = data.reminders || [];
-      if (!list.length) {
-        box.innerHTML = `<span style="color:var(--muted);font-size:12px;">등록된 알림 없음</span>`;
-        return;
-      }
-      list.forEach((r) => {
-        const div = document.createElement("div");
-        div.className = "reminder-chip";
-        div.textContent = `[${r.scheduled_time}] ${r.message}`;
-        box.appendChild(div);
-      });
+      currentUserId = uid;
+      document.getElementById("currentUserPill").textContent = `사용자: ${currentUserId}`;
+      document.getElementById("newUserIdInput").value = "";
+      document.getElementById("newUserNameInput").value = "";
+      await loadUsers();
+      await startSession();
     }
 
     async function startSession() {
-      currentSessionId = document.getElementById("sessionInput").value.trim() || `sess_${Date.now()}`;
+      currentSessionId = document.getElementById("sessionInput").value.trim() || "sess_002";
       document.getElementById("sessionInput").value = currentSessionId;
-      document.getElementById("chatBox").innerHTML = "";
+      document.getElementById("currentUserPill").textContent = `사용자: ${currentUserId}`;
+      document.getElementById("sessionStatusText").textContent = `상태: [${currentUserId}] 세션(${currentSessionId}) 진행 중`;
 
       const res = await fetch(`${API_BASE}/api/session/start`, {
         method: "POST",
@@ -767,11 +615,15 @@
         body: JSON.stringify({ user_id: currentUserId, session_id: currentSessionId }),
       });
       const data = await res.json();
-      document.getElementById("sessionStatus").textContent = `상태: [${currentUserId}] 세션(${currentSessionId}) 진행 중`;
-      document.getElementById("memoryCountBadge").textContent = `불러온 장기 기억: ${data.memories_loaded || 0}개`;
-      appendMessage("assistant", data.greeting || "안녕하세요!");
+      document.getElementById("memoryLoadedText").textContent = `불러온 장기 기억: ${data.memories_loaded || 0}개`;
+
+      chatLogEl.innerHTML = "";
+      if (data.greeting) {
+        appendMessage("assistant", data.greeting);
+      }
       await loadDashboard();
       await loadReminders();
+      autoResizeChatInput();
     }
 
     async function endSession() {
@@ -780,131 +632,230 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ user_id: currentUserId, session_id: currentSessionId }),
       });
-      await res.json();
-      document.getElementById("sessionStatus").textContent = `상태: [${currentUserId}] 세션(${currentSessionId}) 종료 및 요약 저장 완료`;
+      const data = await res.json();
+      if (data.saved) {
+        appendMessage("assistant", `세션이 저장되었어요: ${data.summary}`);
+      } else {
+        appendMessage("assistant", data.message || "저장할 대화가 없습니다.");
+      }
       await loadDashboard();
     }
 
     async function sendMessage() {
-      const input = document.getElementById("chatInput");
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = "";
+      const text = chatInputEl.value.trim();
+      if (!text || isSending) return;
 
+      isSending = true;
+      sendBtnEl.disabled = true;
       appendMessage("user", text);
-      const assistantBubble = appendMessage("assistant", "");
-      const metaSpan = document.createElement("span");
-      metaSpan.className = "meta-tag";
-      assistantBubble.appendChild(metaSpan);
+      chatInputEl.value = "";
+      autoResizeChatInput();
 
-      const res = await fetch(`${API_BASE}/api/chat/stream`, {
+      const assistantBubble = appendMessage("assistant", "");
+      let fullReply = "";
+
+      try {
+        const res = await fetch(`${API_BASE}/api/chat/stream`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_id: currentUserId,
+            session_id: currentSessionId,
+            message: text,
+          }),
+        });
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let buffer = "";
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n\n");
+          buffer = lines.pop() || "";
+
+          for (const block of lines) {
+            for (const line of block.split("\n")) {
+              if (!line.startsWith("data: ")) continue;
+              const payload = JSON.parse(line.slice(6));
+              if (payload.type === "meta" && payload.persona) {
+                document.getElementById("currentPersonaPill").textContent = `말투: ${payload.persona}`;
+              } else if (payload.type === "token") {
+                fullReply += payload.content;
+                assistantBubble.textContent = fullReply;
+                chatLogEl.scrollTop = chatLogEl.scrollHeight;
+              }
+            }
+          }
+        }
+
+        if (!fullReply.trim()) {
+          assistantBubble.textContent = "응답을 불러오지 못했어요. 다시 한 번 말씀해 주세요.";
+        } else {
+          speakText(fullReply);
+        }
+      } catch (err) {
+        assistantBubble.textContent = "연결 중 문제가 발생했어요. 잠시 후 다시 시도해 주세요.";
+      } finally {
+        isSending = false;
+        sendBtnEl.disabled = false;
+        chatInputEl.focus();
+        await loadDashboard();
+      }
+    }
+
+    function renderSparkline(svgId, values, strokeColor) {
+      const svg = document.getElementById(svgId);
+      if (!svg) return;
+      const w = 360;
+      const h = 76;
+      const pad = 10;
+
+      if (!values || values.length === 0) {
+        svg.innerHTML = `<text x="16" y="42" fill="#9c8791" font-size="12">아직 감정 데이터가 없어요</text>`;
+        return;
+      }
+
+      const stepX = values.length === 1 ? 0 : (w - pad * 2) / (values.length - 1);
+      const pts = values.map((v, i) => {
+        const x = values.length === 1 ? w / 2 : pad + i * stepX;
+        const clamped = Math.max(0, Math.min(1, Number(v) || 0));
+        const y = h - pad - clamped * (h - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      });
+
+      const polyline = `<polyline fill="none" stroke="${strokeColor}" stroke-width="2.5" points="${pts.join(" ")}" />`;
+      const circles = pts
+        .map((pt) => {
+          const [cx, cy] = pt.split(",");
+          return `<circle cx="${cx}" cy="${cy}" r="3.5" fill="${strokeColor}" />`;
+        })
+        .join("");
+
+      svg.innerHTML = polyline + circles;
+    }
+
+    async function loadDashboard() {
+      const q = encodeURIComponent(document.getElementById("memorySearchInput").value.trim());
+      const res = await fetch(`${API_BASE}/api/dashboard?user_id=${encodeURIComponent(currentUserId)}&q=${q}`);
+      const data = await res.json();
+      const turns = data.turn_emotions || [];
+
+      const count = turns.length;
+      const avgSad = count ? (turns.reduce((a, b) => a + b.sadness, 0) / count).toFixed(2) : "0.00";
+      const avgAnx = count ? (turns.reduce((a, b) => a + b.anxiety, 0) / count).toFixed(2) : "0.00";
+      const avgAng = count ? (turns.reduce((a, b) => a + b.anger, 0) / count).toFixed(2) : "0.00";
+
+      const maxSad = count ? Math.max(...turns.map((t) => t.sadness)).toFixed(2) : "0.00";
+      const maxAnx = count ? Math.max(...turns.map((t) => t.anxiety)).toFixed(2) : "0.00";
+      const maxAng = count ? Math.max(...turns.map((t) => t.anger)).toFixed(2) : "0.00";
+
+      document.getElementById("avgEmotionBox").innerHTML =
+        `평균 감정 (${count}턴)<br />슬픔 ${avgSad} · 불안 ${avgAnx} · 분노 ${avgAng}`;
+      document.getElementById("peakEmotionBox").innerHTML =
+        `최고 감정<br />슬픔 ${maxSad} · 불안 ${maxAnx} · 분노 ${maxAng}`;
+
+      renderSparkline("sadnessChart", turns.map((t) => t.sadness), "#e04f86");
+      renderSparkline("anxietyChart", turns.map((t) => t.anxiety), "#9b6bff");
+      renderSparkline("angerChart", turns.map((t) => t.anger), "#f07b3f");
+
+      const memoryListEl = document.getElementById("memoryList");
+      const memories = data.memories || [];
+      if (memories.length === 0) {
+        memoryListEl.innerHTML = `<div style="font-size:13px; color:#8a757f;">저장된 장기 기억이 없어요.</div>`;
+      } else {
+        memoryListEl.innerHTML = memories
+          .map(
+            (m) => `
+          <div class="memory-item">
+            <div><strong>${(m.key_topics || []).join(", ") || "기억"}</strong> · <span style="color:#8a757f;">${(m.created_at || "").slice(0, 16)}</span></div>
+            <div style="margin-top:4px;">${m.summary}</div>
+            <div class="memory-actions">
+              <button type="button" class="secondary" onclick="editMemory(${m.id}, '${encodeURIComponent(m.summary)}', '${encodeURIComponent((m.key_topics || []).join(","))}')">수정</button>
+              <button type="button" class="secondary" onclick="deleteMemory(${m.id})">삭제</button>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      }
+    }
+
+    async function editMemory(id, encodedSummary, encodedTopics) {
+      const oldSummary = decodeURIComponent(encodedSummary);
+      const oldTopics = decodeURIComponent(encodedTopics);
+      const nextSummary = prompt("수정할 기억 요약을 입력하세요:", oldSummary);
+      if (nextSummary === null || !nextSummary.trim()) return;
+      const nextTopicsStr = prompt("키워드를 쉼표(,)로 구분해 입력하세요:", oldTopics) ?? oldTopics;
+      const keyTopics = nextTopicsStr.split(",").map((s) => s.trim()).filter(Boolean);
+
+      await fetch(`${API_BASE}/api/memories/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ summary: nextSummary.trim(), key_topics: keyTopics }),
+      });
+      await loadDashboard();
+    }
+
+    async function deleteMemory(id) {
+      await fetch(`${API_BASE}/api/memories/${id}`, { method: "DELETE" });
+      await loadDashboard();
+    }
+
+    async function loadReminders() {
+      const res = await fetch(`${API_BASE}/api/reminders?user_id=${encodeURIComponent(currentUserId)}`);
+      const data = await res.json();
+      const listEl = document.getElementById("reminderList");
+      const items = data.reminders || [];
+      if (items.length === 0) {
+        listEl.innerHTML = `<div style="font-size:13px; color:#8a757f;">등록된 알림 없음</div>`;
+        return;
+      }
+      listEl.innerHTML = items
+        .map((r) => `<div class="reminder-item"><strong>${r.scheduled_time}</strong> — ${r.message}</div>`)
+        .join("");
+    }
+
+    async function createReminder() {
+      const timeVal = document.getElementById("reminderTimeInput").value.trim();
+      const msgVal = document.getElementById("reminderMsgInput").value.trim();
+      if (!timeVal || !msgVal) return;
+
+      await fetch(`${API_BASE}/api/reminders`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           user_id: currentUserId,
-          session_id: currentSessionId,
-          message: text,
+          scheduled_time: timeVal,
+          message: msgVal,
         }),
       });
-
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder("utf-8");
-      let buffer = "";
-      let replyText = "";
-
-      while (true) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        const parts = buffer.split("\n\n");
-        buffer = parts.pop() || "";
-
-        for (const part of parts) {
-          if (!part.startsWith("data: ")) continue;
-          const payload = JSON.parse(part.slice(6));
-          if (payload.type === "meta") {
-            updateHeaderPills(payload.persona || "standard");
-            const em = payload.emotions || {};
-            metaSpan.textContent = `모드: ${payload.persona} · 슬픔 ${em.sadness ?? 0} / 불안 ${em.anxiety ?? 0} / 분노 ${em.anger ?? 0}`;
-          } else if (payload.type === "token") {
-            replyText += payload.content;
-            assistantBubble.firstChild.textContent = replyText;
-            document.getElementById("chatBox").scrollTop = document.getElementById("chatBox").scrollHeight;
-          } else if (payload.type === "done") {
-            speakText(replyText);
-            await loadDashboard();
-          }
-        }
-      }
+      document.getElementById("reminderTimeInput").value = "";
+      document.getElementById("reminderMsgInput").value = "";
+      await loadReminders();
     }
 
-    document.getElementById("switchUserBtn").onclick = async () => {
-      const newId = document.getElementById("newUserId").value.trim();
-      const newName = document.getElementById("newUserName").value.trim();
-      if (newId) {
-        await fetch(`${API_BASE}/api/users`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ user_id: newId, display_name: newName || newId }),
-        });
-        currentUserId = newId;
-        document.getElementById("newUserId").value = "";
-        document.getElementById("newUserName").value = "";
-      } else {
-        currentUserId = document.getElementById("userSelect").value;
-      }
-      await loadUsers();
-      await startSession();
-    };
-
-    document.getElementById("userSelect").onchange = async (e) => {
-      currentUserId = e.target.value;
-      updateHeaderPills();
-      await startSession();
-    };
-
-    document.getElementById("startSessionBtn").onclick = startSession;
-    document.getElementById("endSessionBtn").onclick = endSession;
-    document.getElementById("sendBtn").onclick = sendMessage;
-    document.getElementById("chatInput").onkeydown = (e) => {
-      if (e.key === "Enter") sendMessage();
-    };
-
-    document.getElementById("refreshMemoryBtn").onclick = loadDashboard;
-    document.getElementById("memorySearchInput").onkeydown = (e) => {
-      if (e.key === "Enter") loadDashboard();
-    };
-
-    document.getElementById("saveReminderBtn").onclick = async () => {
-      const scheduledTime = document.getElementById("reminderTime").value.trim();
-      const message = document.getElementById("reminderMsg").value.trim();
-      if (!scheduledTime || !message) return;
-      await fetch(`${API_BASE}/api/reminders`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user_id: currentUserId, scheduled_time: scheduledTime, message }),
-      });
-      document.getElementById("reminderTime").value = "";
-      document.getElementById("reminderMsg").value = "";
-      await loadReminders();
-    };
-
-    document.getElementById("sttBtn").onclick = () => {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        alert("이 브라우저는 음성 입력(STT)을 지원하지 않아요.");
+    function startVoiceInput() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("현재 브라우저는 음성 인식을 지원하지 않습니다.");
         return;
       }
-      const rec = new SR();
+      const rec = new SpeechRecognition();
       rec.lang = "ko-KR";
       rec.onresult = (event) => {
         const transcript = event.results[0][0].transcript;
-        document.getElementById("chatInput").value = transcript;
+        chatInputEl.value = chatInputEl.value ? `${chatInputEl.value} ${transcript}` : transcript;
+        autoResizeChatInput();
+        chatInputEl.focus();
       };
       rec.start();
-    };
+    }
 
     (async function init() {
+      autoResizeChatInput();
       await loadUsers();
       await startSession();
     })();
