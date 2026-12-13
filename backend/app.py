@@ -376,14 +376,35 @@ def summarize_and_save_memory(user_id: str, session_id: str):
 
 def build_demo_reply(user_msg: str, persona: str, memories: List[dict], recent_msgs: List[dict] = None) -> str:
     recent_msgs = recent_msgs or []
-    prev_user_msgs = [m["content"] for m in recent_msgs if m.get("role") == "user" and m.get("content") != user_msg]
+    prev_user_msgs = [m["content"].strip() for m in recent_msgs if m.get("role") == "user" and m.get("content") != user_msg]
     last_topic = prev_user_msgs[-1] if prev_user_msgs else ""
+    msg = user_msg.strip()
+    compact = msg.replace(" ", "").lower()
 
     mem_hint = ""
     if memories:
         mem_hint = f" (지난 '{', '.join(memories[0]['key_topics'])}' 기억도 함께 참고하고 있어요.)"
 
-    if any(w in user_msg for w in ["아까", "방금", "똑같", "이미 말"]):
+    if any(k in compact for k in ["왜다른소리", "다른소리", "딴소리", "무슨소리", "내말안들어", "엉뚱한소리", "답답해"]):
+        if last_topic:
+            return (
+                f"죄송해요, 방금 말씀에 바로 이어지지 못했네요{mem_hint} "
+                f"방금 주신 '{msg}'와 앞선 '{last_topic[:25]}' 이야기를 기준으로 다시 맞춰볼게요. "
+                "지금 가장 먼저 정하고 싶은 게 무엇인가요?"
+            )
+        return (
+            f"죄송해요, 제가 앞뒤를 놓치고 엉뚱하게 답했네요{mem_hint} "
+            "지금 바로 답해 드릴게요. 어떤 부분부터 이야기해 볼까요?"
+        )
+
+    if any(k in compact for k in ["쉬운거부터", "쉬운것부터", "작은것부터", "그걸로할게", "그걸로하자", "좋아", "해볼게", "해볼게요"]):
+        return (
+            f"좋아요, 가장 쉬운 것부터 시작해 볼게요{mem_hint} "
+            "지금 당장 5분 안에 끝낼 수 있는 아주 작은 행동 한 가지만 골라볼까요? "
+            "예를 들어 파일 열기나 한 줄 메모 같은 거면 어떤 게 제일 가벼울까요?"
+        )
+
+    if any(w in msg for w in ["아까", "방금", "똑같", "이미 말"]):
         if last_topic:
             return (
                 f"맞아요, 아까 '{last_topic[:35]}' 이야기를 해주셨죠{mem_hint} "
@@ -395,7 +416,7 @@ def build_demo_reply(user_msg: str, persona: str, memories: List[dict], recent_m
             "지금 가장 먼저 풀고 싶은 고민 한 가지만 편하게 짚어주실래요?"
         )
 
-    if any(w in user_msg for w in ["마감", "급하", "미루", "미뤄", "과제", "프로그램", "할거", "할 일"]):
+    if any(w in msg for w in ["마감", "급하", "미루", "미뤄", "과제", "프로그램", "할거", "할 일"]):
         turn_idx = len(prev_user_msgs) + 1
         variants = [
             (
@@ -415,16 +436,16 @@ def build_demo_reply(user_msg: str, persona: str, memories: List[dict], recent_m
 
     if persona == "empathetic":
         return (
-            f"지금 느끼시는 마음의 무게가 꽤 크게 다가오시는 것 같아요{mem_hint} "
-            "혼자서 감정을 다 끌어안고 버티려 하지 않으셔도 괜찮아요. "
-            "지금 가장 답답하거나 서운한 감정은 어떤 순간에서 비롯된 걸까요?"
+            f"'{msg[:30]}'라고 하신 걸 보니 지금 마음이 꽤 무겁고 지치신 것 같아요{mem_hint} "
+            "혼자서 다 감당하려고 애쓰지 않으셔도 괜찮아요. "
+            "지금 가장 마음에 걸리는 부분은 어떤 점인가요?"
         )
 
     turn_idx = len(prev_user_msgs) + 1
     general_variants = [
-        f"'{user_msg[:30]}'에 대해 말씀해 주셨군요{mem_hint} 이 이야기가 지금의 기분과 어떻게 연결되어 있나요?",
-        f"차분히 들어보니 상황이 조금씩 선명해지네요{mem_hint} 이 중에서 가장 마음에 걸리는 지점은 어디인가요?",
-        f"오늘 나눈 이야기들을 정리해 보면 핵심이 조금씩 보이는 것 같아요{mem_hint} 다음으로 넘어가기 전에 꼭 짚고 싶은 게 있을까요?",
+        f"'{msg[:30]}'라고 말씀해 주셨군요{mem_hint} 이 이야기가 지금 어떤 기분이나 상황과 이어져 있나요?",
+        f"'{msg[:30]}' 쪽으로 마음이 향하시는군요{mem_hint} 지금 가장 먼저 정리하고 싶은 건 무엇인가요?",
+        f"'{msg[:30]}'에 대해 더 들어보고 싶어요{mem_hint} 이 중에서 지금 당장 신경 쓰이는 지점이 있나요?",
     ]
     return general_variants[(turn_idx - 1) % len(general_variants)]
 
