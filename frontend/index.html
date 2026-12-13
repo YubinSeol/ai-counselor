@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>장기 기억 기반 AI 카운슬러</title>
+  <title>장기 기억 기반 AI 카운슬러 · 잔망루피 핑크 에디션</title>
   <style>
     :root {
       --bg-pink: #fff4f8;
@@ -220,12 +220,23 @@
       justify-content: flex-end;
     }
 
+    .header-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1.5px solid var(--border-soft);
+      background: #000;
+      flex-shrink: 0;
+    }
+
     .avatar {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--border-soft);
+      background: #fff;
       flex-shrink: 0;
     }
 
@@ -260,7 +271,7 @@
 
     .chat-textarea {
       width: 100%;
-      min-height: 92px;
+      min-height: 96px;
       max-height: 240px;
       padding: 14px 16px;
       border: 1.5px solid #e6b8cc;
@@ -401,13 +412,18 @@
   <div class="container">
     <div class="header-card">
       <div class="header-left">
-        <img src="/assets/1copy-header.png" alt="카운슬러 헤더" class="avatar" style="width: 48px; height: 48px;" onerror="this.style.display='none'" />
+        <img
+          src="/assets/loopy-header.png"
+          alt="잔망루피 헤더"
+          class="header-avatar"
+          onerror="this.style.display='none'"
+        />
         <div>
           <h1 class="title">
             장기 기억 기반 AI 카운슬러
-            <span class="brand-badge">실시간 대화 · 감정 대시보드</span>
+            <span class="brand-badge">잔망루피 핑크 에디션</span>
           </h1>
-          <p class="subtitle">지난 대화를 기억하고, 감정과 대화 흐름에 맞춰 따뜻하게 답하는 AI 카운슬러예요.</p>
+          <p class="subtitle">지난 대화를 기억하고, 감정에 맞춰 따뜻하게 답하는 잔망 AI 카운슬러예요.</p>
         </div>
       </div>
       <div class="status-pills">
@@ -521,7 +537,7 @@
     function autoResizeChatInput() {
       if (!chatInputEl) return;
       chatInputEl.style.height = "auto";
-      const nextHeight = Math.min(Math.max(chatInputEl.scrollHeight, 92), 240);
+      const nextHeight = Math.min(Math.max(chatInputEl.scrollHeight, 96), 240);
       chatInputEl.style.height = `${nextHeight}px`;
     }
 
@@ -541,8 +557,8 @@
 
       if (role === "assistant") {
         const img = document.createElement("img");
-        img.src = "/assets/1copy-chat.png";
-        img.alt = "AI 카운슬러";
+        img.src = "/assets/loopy-chat.png";
+        img.alt = "잔망루피 AI 카운슬러";
         img.className = "avatar";
         img.onerror = () => { img.style.display = "none"; };
         row.appendChild(img);
