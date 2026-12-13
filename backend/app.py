@@ -244,7 +244,6 @@ def build_natural_fallback_reply(
     turn_count = sum(1 for t in recent_turns if t["role"] == "user")
     seed = f"{turn_count}:{msg}:{len(recent_turns)}"
 
-    # 1. 말투 지적
     if any(k in msg for k in ["반말", "존댓말", "말투"]):
         return _pick_variant(
             seed,
@@ -255,7 +254,6 @@ def build_natural_fallback_reply(
             recent_turns,
         )
 
-    # 2. 이미 말했는데 못 알아듣거나 답답하다는 반응
     if any(k in msg for k in ["이미 말했어", "아까 말했", "똑같은 말", "헛소리", "엉뚱", "이상한 대답", "동문서답", "말을 못 알아"]):
         return _pick_variant(
             seed,
@@ -267,7 +265,6 @@ def build_natural_fallback_reply(
             recent_turns,
         )
 
-    # 3. 애써 했는데 안 풀리거나 헛수고 같다는 느낌
     if any(k in msg for k in ["헛수고", "마음대로 되지가", "내 마음대로", "노력이", "안 풀려", "꼬였어"]):
         return _pick_variant(
             seed,
@@ -279,7 +276,6 @@ def build_natural_fallback_reply(
             recent_turns,
         )
 
-    # 4. 막막함 / 이유 없는 답답함
     if "그냥 그래서" in msg or ("그냥" in msg and len(msg) <= 12):
         return _pick_variant(
             seed,
@@ -300,7 +296,6 @@ def build_natural_fallback_reply(
             recent_turns,
         )
 
-    # 5. 감정 수치 기반 응답 (반복 방지 옵션 풀 사용)
     if emotions["anger"] >= 0.45:
         return _pick_variant(
             seed,
@@ -395,8 +390,8 @@ def generate_counselor_reply(
                 content = data["choices"][0]["message"]["content"].strip()
                 if content:
                     return content
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"[OpenAI API fallback] {type(exc).__name__}: {exc}")
 
     return build_natural_fallback_reply(
         user_message=user_message,
