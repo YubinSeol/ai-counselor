@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>장기 기억 기반 AI 카운슬러</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f5f7fb; color: #222; }
+    .container { max-width: 1240px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
+    .card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 14px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
+    input, button { padding: 7px 10px; border-radius: 8px; border: 1px solid #d0d7de; font-size: 13px; }
+    button { background: #2563eb; color: #fff; border: none; cursor: pointer; }
+    button.secondary { background: #64748b; }
+    button.danger { background: #dc2626; }
+    button.small { padding: 4px 8px; font-size: 12px; }
+    .chat-box { height: 380px; overflow-y: auto; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; background: #fafafa; margin-bottom: 10px; }
+    .msg { margin-bottom: 10px; padding: 10px 12px; border-radius: 10px; white-space: pre-wrap; line-height: 1.45; }
+    .msg.user { background: #dbeafe; margin-left: 14%; }
+    .msg.assistant { background: #f1f5f9; margin-right: 8%; }
+    .meta { font-size: 12px; color: #555; margin-top: 4px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+    .chart-box { border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px; margin-bottom: 10px; background: #fcfcfd; }
+    .mem-item { border-bottom: 1px solid #eee; padding: 8px 0; font-size: 13px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; background: #e0e7ff; color: #1e40af; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div>
+      <div class="card">
+        <h2>장기 기억 기반 AI 카운슬러</h2>
+
+        <div class="row">
+          <label>사용자:</label>
+          <select id="userSelect" onchange="switchUserFromSelect()" style="padding:7px 10px;border-radius:8px;border:1px solid #d0d7de;"></select>
+          <input id="newUserId" placeholder="새 사용자 ID" style="width:105px;" />
+          <input id="newUserName" placeholder="이름" style="width:90px;" />
+          <button class="secondary small" onclick="registerUser()">사용자 추가/전환</button>
+        </div>
+
+        <div class="row">
+          <input id="sessionId" style="width:150px;" />
+          <button onclick="startSession()">새 세션 시작</button>
+          <button class="secondary" onclick="endSession()">세션 종료 & 요약 저장</button>
+          <label style="font-size:12px;"><input type="checkbox" id="autoTts" /> 음성 읽기(TTS)</label>
+        </div>
+
+        <div id="statusBar" class="meta" style="margin-bottom:8px;">상태: 대기 중</div>
+        <div id="chatBox" class="chat-box"></div>
+
+        <div class="row" style="margin-bottom:0;">
+          <input id="msgInput" placeholder="오늘 마음이나 고민을 편하게 적어보세요..." style="flex:1;" onkeydown="if(event.key==='Enter') sendMessage()" />
+          <button class="secondary" onclick="startVoiceInput()">음성 입력(STT)</button>
+          <button onclick="sendMessage()">전송</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>응답 스케줄링(알림 등록)</h3>
+        <div class="row" style="margin-bottom:8px;">
+          <input id="remTime" placeholder="예: 2026-12-14 09:00" style="width:165px;" />
+          <input id="remMsg" placeholder="알림 내용 (예: 오늘 할 일 5분만 시작하기)" style="flex:1;" />
+          <button onclick="addReminder()">알림 저장</button>
+        </div>
+        <div id="reminderList" class="meta">등록된 알림 없음</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3>감정 변화 대시보드 (그래프 3종 + 요약 카드)</h3>
+        <div class="cards-grid" id="summaryCards">
+          <div class="stat-box"><b>평균 감정</b><br/>슬픔 0.00 · 불안 0.00 · 분노 0.00</div>
+          <div class="stat-box"><b>최고 감정</b><br/>슬픔 0.00 · 불안 0.00 · 분노 0.00</div>
+        </div>
+        <div class="chart-box">
+          <div class="meta"><b>1) 슬픔(sadness) 턴별 추이</b></div>
+          <svg id="chartSad" width="100%" height="65" viewBox="0 0 360 65"></svg>
+        </div>
+        <div class="chart-box">
+          <div class="meta"><b>2) 불안(anxiety) 턴별 추이</b></div>
+          <svg id="chartAnx" width="100%" height="65" viewBox="0 0 360 65"></svg>
+        </div>
+        <div class="chart-box">
+          <div class="meta"><b>3) 분노(anger) 턴별 추이</b></div>
+          <svg id="chartAng" width="100%" height="65" viewBox="0 0 360 65"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>장기 기억 검색 및 편집/삭제</h3>
+        <div class="row">
+          <input id="memSearch" placeholder="기억 키워드 검색..." style="flex:1;" oninput="loadDashboard()" />
+          <button class="secondary small" onclick="loadDashboard()">새로고침</button>
+        </div>
+        <div id="memoryList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "http://127.0.0.1:8000";
+    let currentUserId = "user_001";
+    const sessionInput = document.getElementById("sessionId");
+    sessionInput.value = "sess_" + Date.now().toString().slice(-6);
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[m]));
+    }
+
+    function speakText(text) {
+      if (!document.getElementById("autoTts").checked || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ko-KR";
+      window.speechSynthesis.speak(u);
+    }
+
+    function startVoiceInput() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        alert("현재 브라우저는 음성 인식을 지원하지 않습니다. 크롬/엣지에서 사용해 주세요.");
+        return;
+      }
+      const rec = new SR();
+      rec.lang = "ko-KR";
+      rec.onresult = (e) => {
+        document.getElementById("msgInput").value = e.results[0][0].transcript;
+      };
+      rec.start();
+    }
+
+    async function loadUsers() {
+      const res = await fetch(`${API_BASE}/api/users`);
+      const data = await res.json();
+      const sel = document.getElementById("userSelect");
+      sel.innerHTML = (data.users || []).map(u =>
+        `<option value="${escapeHtml(u.user_id)}" ${u.user_id === currentUserId ? "selected" : ""}>${escapeHtml(u.display_name)} (${escapeHtml(u.user_id)})</option>`
+      ).join("");
+    }
+
+    async function registerUser() {
+      const uid = document.getElementById("newUserId").value.trim();
+      const name = document.getElementById("newUserName").value.trim();
+      if (!uid) return alert("새 사용자 ID를 입력하세요.");
+      await fetch(`${API_BASE}/api/users`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: uid, display_name: name || uid })
+      });
+      currentUserId = uid;
+      document.getElementById("newUserId").value = "";
+      document.getElementById("newUserName").value = "";
+      await loadUsers();
+      await startSession();
+    }
+
+    async function switchUserFromSelect() {
+      currentUserId = document.getElementById("userSelect").value;
+      await startSession();
+    }
+
+    function appendMessage(role, text, metaText = "") {
+      const box = document.getElementById("chatBox");
+      const div = document.createElement("div");
+      div.className = "msg " + role;
+      div.innerHTML = `<div>${escapeHtml(text)}</div>${metaText ? `<div class="meta">${escapeHtml(metaText)}</div>` : ""}`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    async function startSession() {
+      const newSess = "sess_" + Date.now().toString().slice(-6);
+      sessionInput.value = newSess;
+      document.getElementById("chatBox").innerHTML = "";
+      const res = await fetch(`${API_BASE}/api/session/start`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: currentUserId, session_id: newSess })
+      });
+      const data = await res.json();
+      appendMessage("assistant", data.greeting, `불러온 장기 기억: ${data.memories_loaded}개`);
+      document.getElementById("statusBar").textContent = `상태: [${currentUserId}] 세션(${newSess}) 진행 중`;
+      await loadDashboard();
+      await loadReminders();
+    }
+
+    async function endSession() {
+      const session_id = sessionInput.value.trim();
+      await fetch(`${API_BASE}/api/session/end`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: currentUserId, session_id })
+      });
+      alert("세션이 종료되고 요약 기억이 저장되었습니다!");
+      document.getElementById("statusBar").textContent = "상태: 세션 종료됨";
+      await loadDashboard();
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById("msgInput");
+      const message = input.value.trim();
+      if (!message) return;
+      input.value = "";
+
+      const session_id = sessionInput.value.trim();
+      appendMessage("user", message);
+      const assistantDiv = appendMessage("assistant", "답변 생성 중...", "");
+      const textEl = assistantDiv.children[0];
+      const metaEl = assistantDiv.children[1];
+
+      try {
+        const res = await fetch(`${API_BASE}/api/chat/stream`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id: currentUserId, session_id, message })
+        });
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let buffer = "";
+        let replyText = "";
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const parts = buffer.split("\n\n");
+          buffer = parts.pop() || "";
+
+          for (const part of parts) {
+            const line = part.trim();
+            if (!line.startsWith("data: ")) continue;
+            try {
+              const payload = JSON.parse(line.slice(6));
+              if (payload.type === "meta") {
+                metaEl.textContent = `persona=${payload.persona} | 감정=${JSON.stringify(payload.emotions)} | PII마스킹=${payload.pii_masked ? "적용됨" : "없음"}`;
+              } else if (payload.type === "token") {
+                replyText += payload.content;
+                textEl.textContent = replyText;
+              }
+            } catch (parseErr) {
+              console.warn("SSE 파싱 스킵:", line, parseErr);
+            }
+          }
+        }
+
+        if (!replyText.trim()) {
+          textEl.textContent = "응답 텍스트가 비어 있습니다. .env의 OPENAI_API_KEY가 비어 있는지 확인해 주세요.";
+        } else {
+          speakText(replyText);
+        }
+      } catch (err) {
+        textEl.textContent = "통신 오류: " + err.message;
+      }
+
+      await loadDashboard();
+    }
+
+    function renderLineChart(svgId, values, color) {
+      const svg = document.getElementById(svgId);
+      if (!values.length) {
+        svg.innerHTML = `<text x="10" y="36" font-size="11" fill="#888">데이터 없음</text>`;
+        return;
+      }
+      const w = 340, h = 50, padX = 12, padY = 8;
+      const pts = values.map((v, i) => {
+        const x = padX + (values.length === 1 ? w / 2 : (i / (values.length - 1)) * w);
+        const y = padY + (1 - Math.max(0, Math.min(1, v))) * h;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      });
+      const circles = pts.map(p => {
+        const [cx, cy] = p.split(",");
+        return `<circle cx="${cx}" cy="${cy}" r="3.5" fill="${color}" />`;
+      }).join("");
+      svg.innerHTML = `
+        <line x1="10" y1="58" x2="352" y2="58" stroke="#e2e8f0" stroke-width="1" />
+        <polyline fill="none" stroke="${color}" stroke-width="2" points="${pts.join(" ")}" />
+        ${circles}
+      `;
+    }
+
+    async function loadDashboard() {
+      const q = document.getElementById("memSearch").value.trim();
+      const res = await fetch(`${API_BASE}/api/dashboard?user_id=${encodeURIComponent(currentUserId)}&q=${encodeURIComponent(q)}`);
+      const data = await res.json();
+      const turns = data.turn_emotions || [];
+
+      if (!turns.length) {
+        document.getElementById("summaryCards").innerHTML = `
+          <div class="stat-box"><b>평균 감정</b><br/>슬픔 0.00 · 불안 0.00 · 분노 0.00</div>
+          <div class="stat-box"><b>최고 감정</b><br/>슬픔 0.00 · 불안 0.00 · 분노 0.00</div>
+        `;
+      } else {
+        const avg = (k) => (turns.reduce((a, b) => a + b[k], 0) / turns.length).toFixed(2);
+        const max = (k) => Math.max(...turns.map(b => b[k])).toFixed(2);
+        document.getElementById("summaryCards").innerHTML = `
+          <div class="stat-box"><b>평균 감정(${turns.length}턴)</b><br/>슬픔 ${avg("sadness")} · 불안 ${avg("anxiety")} · 분노 ${avg("anger")}</div>
+          <div class="stat-box"><b>최고 감정</b><br/>슬픔 ${max("sadness")} · 불안 ${max("anxiety")} · 분노 ${max("anger")}</div>
+        `;
+      }
+
+      renderLineChart("chartSad", turns.map(t => t.sadness), "#2563eb");
+      renderLineChart("chartAnx", turns.map(t => t.anxiety), "#d97706");
+      renderLineChart("chartAng", turns.map(t => t.anger), "#dc2626");
+
+      const mems = data.memories || [];
+      document.getElementById("memoryList").innerHTML = !mems.length
+        ? "<div class='meta'>저장된 요약 기억이 없습니다.</div>"
+        : mems.map(m =>
+            `<div class="mem-item">
+              <div><span class="badge">${escapeHtml((m.key_topics || []).join(", "))}</span> <span class="meta">#${m.id} · ${(m.created_at || "").slice(0, 16)}</span></div>
+              <div style="margin-top:4px;">${escapeHtml(m.summary)}</div>
+              <div class="row" style="margin-top:6px;margin-bottom:0;">
+                <button class="secondary small" onclick="editMemory(${m.id}, '${escapeHtml(m.summary).replace(/'/g, "\\'")}')">수정</button>
+                <button class="danger small" onclick="deleteMemory(${m.id})">삭제</button>
+              </div>
+            </div>`
+          ).join("");
+    }
+
+    async function editMemory(id, oldSummary) {
+      const nextSummary = prompt("수정할 기억 요약을 입력하세요:", oldSummary);
+      if (!nextSummary || !nextSummary.trim()) return;
+      await fetch(`${API_BASE}/api/memories/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ summary: nextSummary.trim(), key_topics: ["수정된 기억"] })
+      });
+      await loadDashboard();
+    }
+
+    async function deleteMemory(id) {
+      if (!confirm("이 기억을 삭제할까요?")) return;
+      await fetch(`${API_BASE}/api/memories/${id}`, { method: "DELETE" });
+      await loadDashboard();
+    }
+
+    async function addReminder() {
+      const scheduled_time = document.getElementById("remTime").value.trim() || new Date().toISOString().slice(0, 16).replace("T", " ");
+      const message = document.getElementById("remMsg").value.trim();
+      if (!message) return alert("알림 내용을 입력하세요.");
+      await fetch(`${API_BASE}/api/reminders`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: currentUserId, scheduled_time, message })
+      });
+      document.getElementById("remMsg").value = "";
+      await loadReminders();
+    }
+
+    async function loadReminders() {
+      const res = await fetch(`${API_BASE}/api/reminders?user_id=${encodeURIComponent(currentUserId)}`);
+      const data = await res.json();
+      const list = data.reminders || [];
+      document.getElementById("reminderList").innerHTML = !list.length
+        ? "등록된 알림 없음"
+        : list.map(r => `<div>• [${escapeHtml(r.scheduled_time)}] ${escapeHtml(r.message)}</div>`).join("");
+    }
+
+    (async function init() {
+      await loadUsers();
+      await startSession();
+    })();
+  </script>
+</body>
+</html>
