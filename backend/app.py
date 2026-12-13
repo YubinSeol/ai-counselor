@@ -466,6 +466,12 @@ def build_demo_reply(user_msg: str, persona: str, memories: List[dict], recent_m
 init_db()
 
 app = FastAPI(title="장기 기억 기반 AI 카운슬러")
+from fastapi.staticfiles import StaticFiles
+
+ASSETS_DIR = BASE_DIR.parent / "frontend" / "assets"
+ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+app.mount("/assets", StaticFiles(directory=str(ASSETS_DIR)), name="assets")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
